@@ -312,6 +312,10 @@
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
+.site-dock__contact svg {
+  transition: transform 220ms ease;
+}
+
 .site-dock__contact:hover,
 .site-dock__menu:hover {
   background: #00DDB0;
@@ -619,7 +623,7 @@
 }
 
 .home-immersive__eyebrow {
-  color: #128a6e;
+  color: #19a88d;
 }
 
 .home-immersive__eyebrow span {
@@ -638,7 +642,7 @@
 
 .home-immersive__identity h1 span,
 .home-immersive__story-copy h2 span {
-  color: #00b996;
+  color: #19a88d;
 }
 
 .home-immersive__role {
@@ -751,7 +755,7 @@
 
 .home-spatial-nav__item.is-active .home-spatial-nav__node,
 .home-spatial-nav__item:hover .home-spatial-nav__node {
-  border-color: #00b996;
+  border-color: #19a88d;
   background: #00ddb0;
   color: #101116;
   box-shadow: 0 0 0 0.28rem rgba(0, 221, 176, 0.12), 0 0.8rem 2rem rgba(0, 221, 176, 0.2);
@@ -759,7 +763,7 @@
 }
 
 .home-spatial-nav__item.is-contact .home-spatial-nav__node {
-  border-color: #00b996;
+  border-color: #19a88d;
   background: #101116;
   color: #00ddb0;
 }
@@ -788,7 +792,86 @@
 
 .home-spatial-nav__item.is-active .home-spatial-nav__label,
 .home-spatial-nav__item:hover .home-spatial-nav__label {
-  border-color: #00b996;
+  border-color: #19a88d;
+}
+
+.home-spatial-nav__icon {
+  display: grid;
+  place-items: center;
+  transition: transform 220ms ease;
+}
+
+/* Animations continues : icônes qui flottent, lignes qui « marchent », impulsions SVG. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-spatial-nav__icon {
+    animation: navIconFloat 5.2s ease-in-out infinite;
+    animation-delay: var(--nav-delay, 0s);
+  }
+
+  .home-spatial-nav__item--home { --nav-delay: 0s; }
+  .home-spatial-nav__item--services { --nav-delay: -1.05s; }
+  .home-spatial-nav__item--projects { --nav-delay: -2.1s; }
+  .home-spatial-nav__item--about { --nav-delay: -3.15s; }
+  .home-spatial-nav__item--contact { --nav-delay: -4.2s; }
+
+  .home-spatial-nav__item:hover .home-spatial-nav__icon {
+    animation: navIconNudge 480ms ease;
+    transform: translateY(-0.18rem) rotate(8deg) scale(1.12);
+  }
+
+  .home-spatial-nav__lines line {
+    animation: navLineMarch 2.6s linear infinite;
+  }
+
+  .home-spatial-nav__node {
+    animation: navNodeBreath 5.2s ease-in-out infinite;
+    animation-delay: var(--nav-delay, 0s);
+  }
+
+  .home-spatial-nav__active-ring {
+    animation: navRingPulse 2.4s ease-out infinite;
+  }
+
+  .site-dock__mobile-link:hover svg {
+    transform: translateY(-0.22rem) rotate(-4deg);
+  }
+
+  .site-dock__contact:hover svg {
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes navIconFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-0.28rem) rotate(-5deg); }
+  65% { transform: translateY(0.16rem) rotate(4deg); }
+}
+
+@keyframes navIconNudge {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  45% { transform: translateY(-0.32rem) rotate(10deg) scale(1.18); }
+  100% { transform: translateY(-0.18rem) rotate(8deg) scale(1.12); }
+}
+
+@keyframes navLineMarch {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -2.4; }
+}
+
+@keyframes navNodeBreath {
+  0%, 100% { box-shadow: 0 0.7rem 2rem rgba(16, 17, 22, 0.06), inset 0 0 0 0.2rem rgba(249, 247, 243, 0.24); }
+  50% { box-shadow: 0 0.9rem 2.4rem rgba(16, 17, 22, 0.09), inset 0 0 0 0.2rem rgba(249, 247, 243, 0.3), 0 0 1.6rem rgba(0, 221, 176, 0.12); }
+}
+
+@keyframes navRingPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-spatial-nav__pulses {
+    display: none;
+  }
 }
 
 .home-immersive__story-copy {
@@ -802,7 +885,7 @@
 }
 
 .home-immersive__story-kicker {
-  color: #128a6e;
+  color: #19a88d;
 }
 
 .home-immersive__story-copy h2 {
@@ -827,7 +910,7 @@
   align-items: center;
   gap: 0.55rem;
   margin-top: 1.2rem;
-  border-bottom: 1px solid #00b996;
+  border-bottom: 1px solid #19a88d;
   padding-bottom: 0.45rem;
   color: #101116;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -841,7 +924,7 @@
 
 .home-immersive__story-link:hover {
   gap: 0.8rem;
-  color: #00a486;
+  color: #19a88d;
 }
 
 .home-immersive__scroll-cue {
@@ -864,7 +947,7 @@
   display: block;
   width: 2.5rem;
   height: 1px;
-  background: #00b996;
+  background: #19a88d;
 }
 
 .home-immersive__coordinates {

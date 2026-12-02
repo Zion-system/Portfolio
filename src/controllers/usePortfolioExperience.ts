@@ -43,7 +43,14 @@ export function usePortfolioExperience() {
         .to(intro, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power4.inOut' })
     }, intro)
 
-    return () => context.revert()
+    // Sécurité : si le rendu est très lent (faible GPU / économie d’énergie),
+    // l’intro se retire quand même pour ne jamais bloquer l’accès au site.
+    const fallback = window.setTimeout(() => setIntroVisible(false), 4200)
+
+    return () => {
+      context.revert()
+      window.clearTimeout(fallback)
+    }
   }, [prefersReducedMotion])
 
   // Curseur desktop : le point suit vite, l'anneau suit avec inertie.
