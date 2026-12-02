@@ -6,21 +6,25 @@ import { useProjects } from '../../models/localContent'
 import BeyondKeyboardSection from '../components/BeyondKeyboardSection'
 import MethodSection from '../components/MethodSection'
 import ServicesSection from '../components/ServicesSection'
+import { ProjectAssemblyVisual, ServicesStackVisual } from '../components/HeroVisuals'
 import ImmersiveHome from './ImmersiveHome'
 
 const InteractiveScene = lazy(() => import('../../components/InteractiveScene'))
 const projectVariants = ['gallery', 'stack', 'dashboard', 'orbit'] as const
+/** Variantes réservées à l’accroche : « project-assembly » (/projets) et « service-stack » (/services) racontent ce que la page propose. */
+type HeroVisualVariant = typeof projectVariants[number] | 'project-assembly' | 'service-stack'
 
 type MotionProps = { reducedMotion: boolean }
 
 function ArrowIcon() { return <svg aria-hidden="true" viewBox="0 0 18 18" className="size-4 fill-none stroke-current stroke-[1.6] stroke-linecap-round stroke-linejoin-round"><path d="M4 14 14 4m0 0H6.5M14 4v7.5" /></svg> }
 function SceneFallback() { return <div className="absolute inset-0 grid place-items-center text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#19A88D]/70"><span className="size-14 animate-pulse border border-[#00DDB0]/70 bg-[#00DDB0]/20" /><span className="absolute mt-24">initialisation 3D…</span></div> }
 function ProjectVisual({ variant, reducedMotion }: { variant: typeof projectVariants[number]; reducedMotion: boolean }) { return <div className="absolute inset-0"><Suspense fallback={<SceneFallback />}><InteractiveScene variant={variant} reducedMotion={reducedMotion} /></Suspense></div> }
+function HeroVisual({ variant, reducedMotion }: { variant: HeroVisualVariant; reducedMotion: boolean }) { if (variant === 'project-assembly') return <ProjectAssemblyVisual reducedMotion={reducedMotion} />; if (variant === 'service-stack') return <ServicesStackVisual reducedMotion={reducedMotion} />; return <ProjectVisual variant={variant} reducedMotion={reducedMotion} /> }
 function slugify(title: string) { return title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') }
 function projectPath(project: Project) { return `/projets/${slugify(project.title)}` }
 
-function PageHero({ eyebrow, title, description, variant = 'orbit', reducedMotion, dark = false }: { eyebrow: string; title: ReactNode; description: string; variant?: typeof projectVariants[number]; reducedMotion: boolean; dark?: boolean }) {
-  return <section className={`relative isolate overflow-hidden border-b py-24 md:py-36 ${dark ? 'border-white/15 bg-[#101116] text-[#F9F7F3]' : 'border-[#101116]/15 bg-[#F9F7F3] text-[#101116]'}`}><div className="absolute inset-y-0 right-0 w-full opacity-80 lg:w-[48%]"><ProjectVisual variant={variant} reducedMotion={reducedMotion} /></div><div className="relative z-10 mx-auto w-[calc(100%-2rem)] max-w-[90rem] sm:w-[calc(100%-3rem)]"><div className="max-w-3xl"><p className={`font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em] ${dark ? 'text-[#00DDB0]' : 'text-[#19A88D]'}`}>{eyebrow}</p><h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,8vw,9rem)] font-black leading-[0.76] tracking-[-0.11em]">{title}</h1><p className={`mt-8 max-w-xl text-base leading-7 ${dark ? 'text-white/60' : 'text-[#41444F]'}`}>{description}</p></div></div></section>
+function PageHero({ eyebrow, title, description, variant = 'orbit', reducedMotion, dark = false }: { eyebrow: string; title: ReactNode; description: string; variant?: HeroVisualVariant; reducedMotion: boolean; dark?: boolean }) {
+  return <section className={`relative isolate overflow-hidden border-b py-24 md:py-36 ${dark ? 'border-white/15 bg-[#101116] text-[#F9F7F3]' : 'border-[#101116]/15 bg-[#F9F7F3] text-[#101116]'}`}><div className="absolute inset-y-0 right-0 w-full opacity-80 lg:w-[48%]"><HeroVisual variant={variant} reducedMotion={reducedMotion} /></div><div className="relative z-10 mx-auto w-[calc(100%-2rem)] max-w-[90rem] sm:w-[calc(100%-3rem)]"><div className="max-w-3xl"><p className={`font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em] ${dark ? 'text-[#00DDB0]' : 'text-[#19A88D]'}`}>{eyebrow}</p><h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,8vw,9rem)] font-black leading-[0.76] tracking-[-0.11em]">{title}</h1><p className={`mt-8 max-w-xl text-base leading-7 ${dark ? 'text-white/60' : 'text-[#41444F]'}`}>{description}</p></div></div></section>
 }
 
 function HomePage({ reducedMotion }: MotionProps) {
@@ -51,8 +55,8 @@ function ContactPage({ reducedMotion }: MotionProps) {
   return <div><PageHero eyebrow="05 / contact" title={<>Construisons<br /><span className="text-[#00DDB0]">la suite.</span></>} description="Un besoin Full-Stack, une interface à clarifier ou une expérience interactive à imaginer ? Le premier échange reste simple et direct." variant="orbit" reducedMotion={reducedMotion} dark /></div>
 }
 
-function ServicesPage({ reducedMotion }: MotionProps) { return <div><PageHero eyebrow="02 / services" title={<>Des systèmes<br /><span className="text-[#00DDB0]">qui tiennent.</span></>} description="Du besoin métier à la mise en ligne, chaque service associe structure, interface et attention portée aux usages." variant="stack" reducedMotion={reducedMotion} /><ServicesSection /></div> }
-function ProjectsPage({ reducedMotion }: MotionProps) { return <div><PageHero eyebrow="03 / projets" title={<>Des idées<br /><span className="text-[#00DDB0]">en mouvement.</span></>} description="Une galerie de réalisations présentées avec leurs technologies, leur direction et une fiche dédiée." variant="gallery" reducedMotion={reducedMotion} /><section className="bg-[#F9F7F3] py-24 text-[#101116] md:py-40"><ProjectsIndex reducedMotion={reducedMotion} /></section></div> }
+function ServicesPage({ reducedMotion }: MotionProps) { return <div><PageHero eyebrow="02 / services" title={<>Des systèmes<br /><span className="text-[#00DDB0]">qui tiennent.</span></>} description="Du besoin métier à la mise en ligne, chaque service associe structure, interface et attention portée aux usages." variant="service-stack" reducedMotion={reducedMotion} /><ServicesSection /></div> }
+function ProjectsPage({ reducedMotion }: MotionProps) { return <div><PageHero eyebrow="03 / projets" title={<>Des idées<br /><span className="text-[#00DDB0]">en mouvement.</span></>} description="Une galerie de réalisations présentées avec leurs technologies, leur direction et une fiche dédiée." variant="project-assembly" reducedMotion={reducedMotion} /><section className="bg-[#F9F7F3] py-24 text-[#101116] md:py-40"><ProjectsIndex reducedMotion={reducedMotion} /></section></div> }
 function AboutPage({ reducedMotion }: MotionProps) { return <div><PageHero eyebrow="04 / à propos" title={<>Au-delà<br /><span className="text-[#00DDB0]">du clavier.</span></>} description="Un développeur Full-Stack orienté interfaces, 3D et produits numériques, avec une méthode lisible et une curiosité toujours active." variant="orbit" reducedMotion={reducedMotion} /><MethodSection /><BeyondKeyboardSection /></div> }
 
 export function NotFoundPage() { return <section className="grid min-h-[70vh] place-items-center bg-[#F9F7F3] px-6 text-center"><div><p className="font-mono text-xs uppercase tracking-[0.15em] text-[#00DDB0]">404 / page introuvable</p><h1 className="mt-5 text-[clamp(2.6rem,10vw,9rem)] font-black leading-[0.75] tracking-[-0.12em]">Cette page<br /><span className="text-[#00DDB0]">n’existe pas.</span></h1><Link to="/" className="mt-10 inline-flex items-center gap-2 border-b border-[#00DDB0] pb-2 text-xs font-bold uppercase tracking-[0.1em]">Retour à l’accueil <ArrowIcon /></Link></div></section> }
