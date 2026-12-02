@@ -19,6 +19,8 @@ export type Project = {
   period?: string
   /** Lien public vers le code (projectsList.githubUrl). */
   githubUrl?: string
+  /** Étiquette mise en avant de la réalisation (projectsList.badge). */
+  badge?: string
 }
 
 export type FooterContent = {
@@ -217,6 +219,67 @@ export const projects: Project[] = [
     focus: 'Conception & Full-Stack',
     period: '2026',
     githubUrl: 'https://github.com/Zion-System/Portfolio',
+    badge: 'PROJET FULL-STACK',
+  },
+  {
+    number: '02',
+    title: 'REVIO',
+    type: 'Web & NFC',
+    summary: 'Plateforme web de collecte d’avis clients en direct pour restaurants via cartes NFC. API REST sécurisée sous Laravel Sanctum et dashboard analytique temps réel React.',
+    description: 'Conception et développement complet de la plateforme web Revio, une solution de collecte d’avis clients pour restaurants via cartes NFC. J’ai développé et sécurisé l’API REST avec Laravel et Sanctum, modélisé la base de données relationnelle sous MySQL, et réalisé l’interface utilisateur interactive sous React, intégrant un tableau de bord de gestion pour les restaurateurs (suivi analytique, système d’alertes et modération des avis).',
+    tags: ['Laravel', 'React.js', 'Sanctum', 'MySQL', 'NFC', 'Tailwind CSS'],
+    focus: 'Solution SaaS & NFC',
+    period: '2026',
+    githubUrl: 'https://github.com/MoAmiine',
+    badge: 'PROJET FULL-STACK',
+  },
+  {
+    number: '03',
+    title: 'MUNISPORT',
+    type: 'Portail Municipal',
+    summary: 'Portail complet de réservation sportive municipale avec moteur de calcul tarifaire automatisé (Pass’Sport) et gestion des créneaux en temps réel.',
+    description: 'Développement d’un portail complet pour la ville, les associations et les citoyens : catalogue d’activités avec filtres avancés, calcul tarifaire automatisé (Pass’Sport, quotient familial, dégressivité), gestion des créneaux en temps réel et notifications de repêchage en file d’attente.',
+    tags: ['Node.js', 'PostgreSQL', 'EJS', 'find-my-way', 'CSS3', 'Architecture modulaire'],
+    focus: 'YouCode UM6P',
+    period: '2026',
+    githubUrl: 'https://github.com/MoAmiine/MuniSport',
+    badge: 'PROJET MAJEUR',
+  },
+  {
+    number: '04',
+    title: 'AMATEUR2PRO',
+    type: 'E-Sports App',
+    summary: 'Plateforme web de tournois e-sports pour amateurs : création de championnats, gestion d’équipes, planification des matchs et scores.',
+    description: 'Développement d’une application web permettant la gestion complète de tournois e-sports pour joueurs amateurs : création de tournois, gestion des équipes, planification des matchs, saisie des scores et système d’annonces.',
+    tags: ['Laravel', 'Blade', 'Tailwind CSS', 'JavaScript', 'MySQL', 'MVC', 'UML'],
+    focus: 'YouCode UM6P',
+    period: '2026',
+    githubUrl: 'https://github.com/MoAmiine/Amateur2pro',
+    badge: 'APPLICATION WEB',
+  },
+  {
+    number: '05',
+    title: 'TRUCKFLOW',
+    type: 'API Logistique',
+    summary: 'API RESTful de gestion de flotte de transport routier : contrôle des véhicules, conducteurs certifiés et assignation des tournées.',
+    description: 'API de gestion logistique pour les entreprises de transport de fret routier. Endpoints CRUD normalisés, traçabilité des missions et validation stricte.',
+    tags: ['Node.js', 'Express.js', 'RESTful API', 'JavaScript', 'Postman'],
+    focus: 'Projet Personnel',
+    period: '2026',
+    githubUrl: 'https://github.com/MoAmiine/TruckFlow',
+    badge: 'BACKEND API',
+  },
+  {
+    number: '06',
+    title: 'CLICK FAST',
+    type: 'High Precision UI',
+    summary: 'Application web de benchmarking de réflexes visuels et moteurs mesurant le temps de réaction au milliseconde près.',
+    description: 'Spécification fonctionnelle & technique d’une application web de réflexes et précision. Mesure de latence haute précision avec window.performance.now() et transitions instantanées.',
+    tags: ['JavaScript (ES6+)', 'DOM High-Res API', 'CSS3 Keyframes'],
+    focus: 'YouCode Experiment',
+    period: '2026',
+    githubUrl: 'https://github.com/MoAmiine/Click-Fast',
+    badge: 'FRONTEND HIGH-PERF',
   },
 ]
 

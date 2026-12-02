@@ -76,6 +76,7 @@ export function sanitizeProject(value: unknown, index = 0): Project | null {
     summary: cleanText(input.summary) || undefined,
     period: cleanText(input.period) || undefined,
     githubUrl: cleanText(input.githubUrl) || undefined,
+    badge: cleanText(input.badge) || undefined,
   }
 }
 
