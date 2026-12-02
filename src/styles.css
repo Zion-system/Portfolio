@@ -268,7 +268,7 @@
   box-shadow: 0 0 0 rgba(1, 225, 170, 0);
 }
 
-.site-dock__status-dot.is-on {
+.site-dock__status-dot[data-active='true'] {
   background: #01e1aa;
   box-shadow: 0 0 0.75rem rgba(1, 225, 170, 0.85);
 }

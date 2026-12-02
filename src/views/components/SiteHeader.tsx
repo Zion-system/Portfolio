@@ -1,4 +1,5 @@
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
+import { Activity, ArrowUpRight, Blocks, FolderKanban, Home, Mail, Menu, UserRound, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { navigation } from '../../models/portfolio'
@@ -6,16 +7,17 @@ import type { PortfolioExperience } from '../../controllers/usePortfolioExperien
 
 type SiteHeaderProps = Pick<PortfolioExperience, 'motionEnabled' | 'setMotionEnabled'>
 
-const iconPaths: Record<string, string> = {
-  Accueil: 'M4 11 12 4l8 7v8H4z',
-  Services: 'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
-  Projets: 'M4 5h16v14H4zM8 5v14M8 9h12',
-  'À propos': 'M12 5a3 3 0 1 0 0 6 3 3 0 0 0-6ZM5 20a7 7 0 0 1 14 0',
-  Contact: 'M4 6h16v12H4zM5 7l7 5 7-5',
+const iconMap: Record<string, LucideIcon> = {
+  Accueil: Home,
+  Services: Blocks,
+  Projets: FolderKanban,
+  'À propos': UserRound,
+  Contact: Mail,
 }
 
 function SiteIcon({ label }: { label: string }) {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[1.05rem] fill-none stroke-current stroke-[1.55] stroke-linecap-round stroke-linejoin-round"><path d={iconPaths[label]} /></svg>
+  const Icon = iconMap[label] ?? Blocks
+  return <Icon aria-hidden="true" className="size-[1.05rem]" strokeWidth={1.7} />
 }
 
 /**
@@ -50,15 +52,16 @@ export default function SiteHeader({ motionEnabled, setMotionEnabled }: SiteHead
 
         <div className="site-dock__tools">
           <button type="button" className="site-dock__status" onClick={() => setMotionEnabled(!motionEnabled)} aria-pressed={motionEnabled} aria-label={motionEnabled ? 'Désactiver les animations' : 'Activer les animations'}>
-            <span className={`site-dock__status-dot${motionEnabled ? ' is-on' : ''}`} />
+            <Activity aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+            <span className="site-dock__status-dot" data-active={motionEnabled} />
             <span className="site-dock__status-copy"><strong>{motionEnabled ? 'Motion on' : 'Motion off'}</strong><small>CDI / CDD</small></span>
           </button>
-          <NavLink to="/contact" className="site-dock__contact" aria-label="Ouvrir la page contact" data-cursor="link"><span>↗</span></NavLink>
-          <button type="button" className="site-dock__menu" onClick={() => setMobileOpen((open) => !open)} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}>{mobileOpen ? '×' : '☰'}</button>
+          <NavLink to="/contact" className="site-dock__contact" aria-label="Ouvrir la page contact" data-cursor="link"><ArrowUpRight aria-hidden="true" className="size-[1.05rem]" strokeWidth={1.8} /></NavLink>
+          <button type="button" className="site-dock__menu" onClick={() => setMobileOpen((open) => !open)} aria-expanded={mobileOpen} aria-controls="mobile-navigation" aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}>{mobileOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}</button>
         </div>
       </nav>
 
-      <AnimatePresence initial={false}>{mobileOpen && <motion.div id="mobile-navigation" className="site-dock__mobile-panel" initial={{ opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.96 }} transition={{ duration: 0.2, ease: 'easeOut' }}><p className="site-dock__mobile-kicker">Navigation · Jéerry Ndombi</p><div className="site-dock__mobile-links">{navigation.map((item) => <NavLink key={item.href} to={item.href} end={item.href === '/'} className={({ isActive }) => `site-dock__mobile-link${isActive ? ' is-active' : ''}`}><SiteIcon label={item.label} /><span>{item.label}</span><span className="ml-auto text-base">↗</span></NavLink>)}</div><NavLink to="/contact" className="site-dock__mobile-cta">Démarrer une conversation <span>↗</span></NavLink></motion.div>}</AnimatePresence>
+      <AnimatePresence initial={false}>{mobileOpen && <motion.div id="mobile-navigation" className="site-dock__mobile-panel" initial={{ opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: 0.96 }} transition={{ duration: 0.2, ease: 'easeOut' }}><p className="site-dock__mobile-kicker">Navigation · Jéerry Ndombi</p><div className="site-dock__mobile-links">{navigation.map((item) => <NavLink key={item.href} to={item.href} end={item.href === '/'} className={({ isActive }) => `site-dock__mobile-link${isActive ? ' is-active' : ''}`}><SiteIcon label={item.label} /><span>{item.label}</span><ArrowUpRight aria-hidden="true" className="ml-auto size-4" strokeWidth={1.7} /></NavLink>)}</div><NavLink to="/contact" className="site-dock__mobile-cta">Démarrer une conversation <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.8} /></NavLink></motion.div>}</AnimatePresence>
     </header>
   )
 }
