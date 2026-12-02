@@ -111,9 +111,9 @@ export default function ImmersiveHome({ reducedMotion }: ImmersiveHomeProps) {
     <div className="home-immersive__sticky">
       <div className="home-immersive__atmosphere" aria-hidden="true" />
       <div className="home-immersive__canvas"><Suspense fallback={<SceneFallback />}><ImmersiveHomeScene reducedMotion={reducedMotion} scrollProgressRef={scrollProgressRef} /></Suspense></div>
-      <div ref={metaRef} className="home-immersive__meta"><span>JÉRRY.DEV / 2026</span><span>FULL-STACK · GÉNIE LOGICIEL</span></div>
+      <div ref={metaRef} className="home-immersive__meta"><span>JÉERRY.DEV / 2026</span><span>FULL-STACK · GÉNIE LOGICIEL</span></div>
       <div ref={startCopyRef} className="home-immersive__identity">
-        <h1>JÉRRY<span>.DEV</span></h1>
+        <h1>JÉERRY<span>.DEV</span></h1>
         <p className="home-immersive__role">Développeur Full-Stack · Génie Logiciel</p>
         <p className="home-immersive__statement">Je transforme les idées<br /><strong>en produits numériques.</strong></p>
         <p className="home-immersive__description">Interfaces modernes, applications web et expériences numériques pensées pour le design, la performance et l’expérience utilisateur.</p>
