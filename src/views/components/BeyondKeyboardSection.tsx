@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
-import { tools, workMethod } from '../../models/portfolio'
 
-/** Galerie éditoriale : photos, timeline et technologies restent sans cartes répétitives. */
+/** Galerie éditoriale : photos et citation restent sans cartes répétitives. */
 export default function BeyondKeyboardSection() {
   return (
     <section id="beyond" className="border-b border-[#101116]/15 bg-[#F9F7F3] py-28 text-[#101116] md:py-40">
@@ -19,13 +18,6 @@ export default function BeyondKeyboardSection() {
 
         <motion.blockquote className="mt-14 border-y border-[#101116]/20 py-10 text-[clamp(2rem,4vw,4.5rem)] font-black leading-[0.9] tracking-[-0.08em]" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.7 }}>Toujours en progression. Chaque projet me rend <span className="text-[#00DDB0]">plus précis.</span></motion.blockquote>
 
-        <div className="mt-14 grid gap-10 border-y border-[#101116]/20 py-10 lg:grid-cols-[0.35fr_1fr]">
-          <div><p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#00DDB0]">Profil public</p><p className="mt-5 text-2xl font-black leading-[0.95] tracking-[-0.06em]">Développeur Full-Stack orienté interfaces, 3D et produits numériques.</p></div>
-          <div className="grid gap-10 md:grid-cols-2">
-            <div><p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#41444F]/60">Technologies</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[#101116]">{tools.map((tool) => <span key={tool}>{tool}</span>)}</div></div>
-            <div><p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[#41444F]/60">Chronologie de travail</p><div className="mt-4 divide-y divide-[#101116]/15">{workMethod.map((step) => <div key={step.number} className="flex gap-4 py-3 text-sm"><span className="font-mono text-[#00DDB0]">{step.number}</span><span className="font-bold">{step.title}</span></div>)}</div></div>
-          </div>
-        </div>
       </div>
     </section>
   )
