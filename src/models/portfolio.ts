@@ -105,8 +105,8 @@ export const projects: Project[] = [
     description: 'Une interface qui transforme des chiffres intimidants en décisions que l’on peut expliquer.',
     tags: ['React', 'Data viz', 'Design system'],
     focus: 'Focus · data',
-    thumb: 'bg-[#B9F4E2]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#FDFBF7,#01E1AA_45%,#29AFA0_86%)] shadow-[0_14px_30px_rgba(54,114,117,0.19),inset_-13px_-11px_24px_rgba(40,106,111,0.18)]',
+    thumb: 'bg-[#F9F7F3]',
+    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#00DDB0_45%,#19A88D_86%)] shadow-[0_14px_30px_rgba(54,114,117,0.19),inset_-13px_-11px_24px_rgba(40,106,111,0.18)]',
   },
   {
     number: '02',
@@ -115,8 +115,8 @@ export const projects: Project[] = [
     description: 'Un catalogue calme et tactile où chaque objet trouve sa place, sans bruit autour.',
     tags: ['Next.js', 'WebGL', 'Commerce'],
     focus: 'Focus · WebGL',
-    thumb: 'bg-[#FDFBF7]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#FDFBF7,#8B5CF6_45%,#8B5CF6_86%)] shadow-[0_14px_30px_rgba(168,80,109,0.18),inset_-13px_-11px_24px_rgba(136,55,86,0.17)]',
+    thumb: 'bg-[#F9F7F3]',
+    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#19A88D_45%,#19A88D_86%)] shadow-[0_14px_30px_rgba(168,80,109,0.18),inset_-13px_-11px_24px_rgba(136,55,86,0.17)]',
   },
   {
     number: '03',
@@ -125,8 +125,8 @@ export const projects: Project[] = [
     description: 'Un outil dense rendu simple par une architecture qui respecte le rythme de ses utilisateurs.',
     tags: ['TypeScript', 'UX', 'API'],
     focus: 'Focus · API',
-    thumb: 'bg-[#FDFBF7]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#FDFBF7,#FBBF24_45%,#FBBF24_86%)] shadow-[0_14px_30px_rgba(166,128,41,0.16),inset_-13px_-11px_24px_rgba(132,96,26,0.16)]',
+    thumb: 'bg-[#F9F7F3]',
+    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#F5C84C_45%,#F5C84C_86%)] shadow-[0_14px_30px_rgba(166,128,41,0.16),inset_-13px_-11px_24px_rgba(132,96,26,0.16)]',
   },
   {
     number: '04',
@@ -135,8 +135,8 @@ export const projects: Project[] = [
     description: 'Une bibliothèque vivante qui relie les histoires, les personnes et les gestes qui restent.',
     tags: ['React', 'CMS', 'Motion'],
     focus: 'Focus · CMS',
-    thumb: 'bg-[#FDFBF7]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#FDFBF7,#8B5CF6_45%,#8B5CF6_86%)] shadow-[0_14px_30px_rgba(112,78,150,0.18),inset_-13px_-11px_24px_rgba(79,48,110,0.16)]',
+    thumb: 'bg-[#F9F7F3]',
+    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#19A88D_45%,#19A88D_86%)] shadow-[0_14px_30px_rgba(112,78,150,0.18),inset_-13px_-11px_24px_rgba(79,48,110,0.16)]',
   },
 ]
 

@@ -27,7 +27,7 @@ npm run preview
 
 ## Routes publiques
 
-- `/` — accueil
+- `/` — accueil immersif : constellation spatiale (Accueil, Services, Projets, À propos, Contact) et récit au scroll de l’idée au produit
 - `/services` — services
 - `/projets` — galerie des réalisations
 - `/projets/:slug` — détail dynamique d’un projet

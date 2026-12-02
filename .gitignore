@@ -24,3 +24,11 @@ Thumbs.db
 
 # User-provided reference uploads are not application assets
 uploads/
+
+# Local QA artifacts (screenshots, ad-hoc scripts)
+shots/
+scripts/
+
+# Local machine noise
+.cache/
+.sudo_as_admin_successful

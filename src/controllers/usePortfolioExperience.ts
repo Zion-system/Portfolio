@@ -52,7 +52,7 @@ export function usePortfolioExperience() {
     const dot = cursorDotRef.current
     if (!cursor || !dot || window.matchMedia('(pointer: coarse)').matches) return
 
-    gsap.set([cursor, dot], { xPercent: -50, yPercent: -50 })
+    gsap.set([cursor, dot], { xPercent: -50, yPercent: -50, x: -120, y: -120 })
     const cursorX = gsap.quickTo(cursor, 'x', { duration: 0.38, ease: 'power3' })
     const cursorY = gsap.quickTo(cursor, 'y', { duration: 0.38, ease: 'power3' })
     const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power2' })

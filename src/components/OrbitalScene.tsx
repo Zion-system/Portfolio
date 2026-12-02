@@ -26,10 +26,10 @@ function ClarityObject({ reducedMotion }: OrbitalSceneProps) {
   // Les satellites restent des données simples pour faciliter leur remplacement.
   const satellites = useMemo<Satellite[]>(
     () => [
-      { position: [1.66, 0.42, 0.14], scale: 0.1, color: '#8B5CF6' },
-      { position: [-1.52, -0.34, 0.28], scale: 0.07, color: '#01E1AA' },
-      { position: [0.42, 1.5, -0.2], scale: 0.078, color: '#FBBF24' },
-      { position: [-0.72, -1.38, 0.25], scale: 0.06, color: '#8B5CF6' },
+      { position: [1.66, 0.42, 0.14], scale: 0.1, color: '#19A88D' },
+      { position: [-1.52, -0.34, 0.28], scale: 0.07, color: '#00DDB0' },
+      { position: [0.42, 1.5, -0.2], scale: 0.078, color: '#F5C84C' },
+      { position: [-0.72, -1.38, 0.25], scale: 0.06, color: '#19A88D' },
     ],
     [],
   )
@@ -60,8 +60,8 @@ function ClarityObject({ reducedMotion }: OrbitalSceneProps) {
         <mesh castShadow>
           <icosahedronGeometry args={[1.03, 4]} />
           <meshPhysicalMaterial
-            color="#01E1AA"
-            emissive="#29AFA0"
+            color="#00DDB0"
+            emissive="#19A88D"
             emissiveIntensity={0.55}
             metalness={0.28}
             roughness={0.2}
@@ -73,17 +73,17 @@ function ClarityObject({ reducedMotion }: OrbitalSceneProps) {
         </mesh>
         <mesh scale={1.014}>
           <icosahedronGeometry args={[1.03, 2]} />
-          <meshBasicMaterial color="#FDFBF7" wireframe transparent opacity={0.36} />
+          <meshBasicMaterial color="#F9F7F3" wireframe transparent opacity={0.36} />
         </mesh>
       </Float>
 
       <mesh ref={ringA} rotation={[Math.PI / 2.7, 0.18, 0.2]}>
         <torusGeometry args={[1.5, 0.014, 12, 128]} />
-        <meshBasicMaterial color="#8B5CF6" transparent opacity={0.8} />
+        <meshBasicMaterial color="#19A88D" transparent opacity={0.8} />
       </mesh>
       <mesh ref={ringB} rotation={[0.56, -0.42, 0.15]}>
         <torusGeometry args={[1.79, 0.01, 12, 128]} />
-        <meshBasicMaterial color="#FBBF24" transparent opacity={0.72} />
+        <meshBasicMaterial color="#F5C84C" transparent opacity={0.72} />
       </mesh>
 
       <group ref={satelliteGroup}>
@@ -114,16 +114,16 @@ export default function OrbitalScene({ reducedMotion }: OrbitalSceneProps) {
       onCreated={({ gl }) => gl.setClearColor('#000000', 0)}
     >
       <ambientLight intensity={0.82} />
-      <hemisphereLight args={['#FDFBF7', '#B9F4E2', 1.1]} />
-      <pointLight position={[2.8, 2.6, 3.6]} intensity={12} distance={8} color="#FBBF24" />
-      <pointLight position={[-3.2, -1.6, 1.4]} intensity={8} distance={7} color="#8B5CF6" />
+      <hemisphereLight args={['#F9F7F3', '#F9F7F3', 1.1]} />
+      <pointLight position={[2.8, 2.6, 3.6]} intensity={12} distance={8} color="#F5C84C" />
+      <pointLight position={[-3.2, -1.6, 1.4]} intensity={8} distance={7} color="#19A88D" />
       <ClarityObject reducedMotion={reducedMotion} />
       <Sparkles
         count={28}
         scale={[4.6, 4.6, 4.6]}
         size={1.25}
         speed={reducedMotion ? 0 : 0.16}
-        color="#8B5CF6"
+        color="#19A88D"
       />
     </Canvas>
   )
