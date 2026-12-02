@@ -4,6 +4,7 @@ import { usePortfolioExperience } from './controllers/usePortfolioExperience'
 import AdminView from './views/AdminView'
 import PublicLayout from './views/public/PublicLayout'
 import { AboutPage, ContactPage, HomePage, NotFoundPage, ProjectDetailPage, ProjectsPage, ServicesPage } from './views/public/PublicPages'
+import StudioPage from './views/public/StudioPage'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 /**
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/projets/:slug" element={<ProjectDetailPage {...motionProps} />} />
         <Route path="/a-propos" element={<AboutPage {...motionProps} />} />
         <Route path="/contact" element={<ContactPage {...motionProps} />} />
+        <Route path="/studio" element={<StudioPage {...motionProps} />} />
       </Route>
       <Route path="/admin/*" element={<AdminView />} />
       <Route path="*" element={<NotFoundPage />} />
