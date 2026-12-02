@@ -12,26 +12,21 @@ export type Project = {
   description: string
   tags: string[]
   focus: string
-  thumb: string
-  orb: string
 }
 
 export type FooterContent = {
-  brand: string
   email: string
-  cvHref: string
   phone: string
-  linkedinHref: string
-  linkedinLabel: string
   location: string
   status: string
-  availability: string
   copyright: string
 }
 
 export type Service = {
   number: string
   title: string
+  /** Promesse courte affichée sous le titre (type « subtitle » de servicesData). */
+  subtitle?: string
   description: string
   tags: string[]
   details: string[]
@@ -39,51 +34,13 @@ export type Service = {
 }
 
 /**
- * Services présentés comme des offres lisibles : un intitulé direct, une
- * promesse courte et des détails consultables au clic.
+ * Services publiés sur le site public.
+ *
+ * Aucune prestation n’est préremplie : la collection est volontairement
+ * vide (aucune donnée fictive). L’espace d’administration alimente le
+ * stockage local, et le pont `models/localContent.ts` publie le contenu.
  */
-export const services: Service[] = [
-  {
-    number: '01',
-    title: 'Développement Full-Stack moderne',
-    description: 'Conception d’applications web complètes, du frontend React/TypeScript aux APIs Node.js ou Laravel, avec une structure claire et évolutive.',
-    tags: ['React', 'TypeScript', 'Node.js', 'Laravel', 'APIs REST'],
-    details: ['Cadrage du besoin et découpage des fonctionnalités', 'Architecture frontend/backend et contrats d’API', 'Authentification, rôles et gestion des états', 'Interface responsive, accessible et maintenable', 'Tests, intégration et préparation au déploiement'],
-    deliverables: ['Architecture du projet', 'Interface web', 'API REST', 'Base de données', 'Documentation de prise en main'],
-  },
-  {
-    number: '02',
-    title: 'Interfaces & expériences interactives',
-    description: 'Interfaces responsive, animations utiles et expériences 3D qui donnent du relief au produit sans compliquer la navigation.',
-    tags: ['React', 'Three.js', 'R3F', 'GSAP', 'Motion'],
-    details: ['Direction d’interface et hiérarchie de contenu', 'Micro-interactions et transitions au service du parcours', 'Scène 3D lazy-loadée et adaptée aux performances', 'Fallback accessible lorsque la motion est réduite'],
-    deliverables: ['Maquettes fonctionnelles', 'Interface responsive', 'Interactions', 'Scène 3D ou visualisation', 'Contrôle responsive'],
-  },
-  {
-    number: '03',
-    title: 'Architecture & bases de données',
-    description: 'Modélisation fonctionnelle, architecture MVC et structuration des données SQL ou NoSQL pour construire des produits faciles à faire évoluer.',
-    tags: ['MVC', 'PostgreSQL', 'MySQL', 'MongoDB', 'UML'],
-    details: ['Analyse fonctionnelle et diagrammes UML', 'Choix d’une architecture modulaire et lisible', 'Modélisation relationnelle ou documentaire', 'Indexation, relations et contrats de données'],
-    deliverables: ['Schéma d’architecture', 'Modèle de données', 'Diagrammes UML', 'Contrats d’API', 'Plan d’évolution'],
-  },
-  {
-    number: '04',
-    title: 'Déploiement & qualité',
-    description: 'Environnements reproductibles, tests d’API et amélioration continue pour livrer avec davantage de confiance.',
-    tags: ['Docker', 'Postman', 'Tests', 'Code review', 'Scrum'],
-    details: ['Configuration d’environnements reproductibles', 'Tests des endpoints et des parcours critiques', 'Revue de code et documentation des décisions', 'Amélioration continue par itérations courtes'],
-    deliverables: ['Configuration Docker', 'Collection Postman', 'Checklist qualité', 'Documentation technique', 'Rituel de suivi'],
-  },
-  {
-    number: '05',
-    title: 'Sécurité web applicative',
-    description: 'Protection des parcours et des données selon les bonnes pratiques OWASP : XSS, CSRF, CSP, cookies sécurisés et contrôle d’accès.',
-    tags: ['OWASP', 'CSP', 'SameSite', 'XSS', 'CSRF'],
-    details: ['Identification des surfaces d’attaque prioritaires', 'Protection des formulaires et des sessions', 'Politique CSP et cookies sécurisés', 'Contrôle des entrées, permissions et erreurs exposées'],
-    deliverables: ['Audit de sécurité ciblé', 'Recommandations OWASP', 'Headers de protection', 'Plan de correction', 'Checklist de validation'],
-  },
-]
+export const services: Service[] = []
 
 /**
  * Navigation courte : elle suit le parcours de lecture et garde les preuves
@@ -97,48 +54,7 @@ export const navigation = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export const projects: Project[] = [
-  {
-    number: '01',
-    title: 'Kivu',
-    type: 'Finance · rendre visible',
-    description: 'Une interface qui transforme des chiffres intimidants en décisions que l’on peut expliquer.',
-    tags: ['React', 'Data viz', 'Design system'],
-    focus: 'Focus · data',
-    thumb: 'bg-[#F9F7F3]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#00DDB0_45%,#19A88D_86%)] shadow-[0_14px_30px_rgba(54,114,117,0.19),inset_-13px_-11px_24px_rgba(40,106,111,0.18)]',
-  },
-  {
-    number: '02',
-    title: 'Lumen',
-    type: 'Commerce · donner envie',
-    description: 'Un catalogue calme et tactile où chaque objet trouve sa place, sans bruit autour.',
-    tags: ['Next.js', 'WebGL', 'Commerce'],
-    focus: 'Focus · WebGL',
-    thumb: 'bg-[#F9F7F3]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#19A88D_45%,#19A88D_86%)] shadow-[0_14px_30px_rgba(168,80,109,0.18),inset_-13px_-11px_24px_rgba(136,55,86,0.17)]',
-  },
-  {
-    number: '03',
-    title: 'Shift',
-    type: 'Collaboration · faire avancer',
-    description: 'Un outil dense rendu simple par une architecture qui respecte le rythme de ses utilisateurs.',
-    tags: ['TypeScript', 'UX', 'API'],
-    focus: 'Focus · API',
-    thumb: 'bg-[#F9F7F3]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#F5C84C_45%,#F5C84C_86%)] shadow-[0_14px_30px_rgba(166,128,41,0.16),inset_-13px_-11px_24px_rgba(132,96,26,0.16)]',
-  },
-  {
-    number: '04',
-    title: 'Mwezi',
-    type: 'Culture · transmettre',
-    description: 'Une bibliothèque vivante qui relie les histoires, les personnes et les gestes qui restent.',
-    tags: ['React', 'CMS', 'Motion'],
-    focus: 'Focus · CMS',
-    thumb: 'bg-[#F9F7F3]',
-    orb: 'bg-[radial-gradient(circle_at_29%_23%,#F9F7F3,#19A88D_45%,#19A88D_86%)] shadow-[0_14px_30px_rgba(112,78,150,0.18),inset_-13px_-11px_24px_rgba(79,48,110,0.16)]',
-  },
-]
+export const projects: Project[] = []
 
 export type MethodIcon = 'search' | 'layout' | 'code' | 'check'
 
@@ -189,14 +105,9 @@ export const tools = ['React', 'TypeScript', 'Three.js', 'Node.js', 'Figma', 'Po
  * visible dans la référence fournie. Le CV pourra être ajouté dans public.
  */
 export const footerContent: FooterContent = {
-  brand: 'JÉERRY.DEV',
   email: 'nfilsthand@gmail.com',
-  cvHref: '/cv-jeerry.pdf',
   phone: '+242 06 988 04 65',
-  linkedinHref: 'https://www.linkedin.com/',
-  linkedinLabel: 'Profil LinkedIn',
   location: 'Brazzaville / Congo',
   status: "En recherche active d’un emploi (CDI / CDD)",
-  availability: 'Également ouvert aux missions Freelance.',
   copyright: '©2026 Jéerry Ndombi. TOUS DROITS RÉSERVÉS',
 }
