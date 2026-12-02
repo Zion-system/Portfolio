@@ -105,16 +105,6 @@ export const projects: Project[] = [
     period: '2026',
     githubUrl: 'https://github.com/Zion-System/Portfolio',
   },
-  {
-    number: '02',
-    title: 'Exemple illustratif',
-    type: 'Exemple · Web',
-    summary: 'Modèle de fiche de réalisation — contexte, démarche, résultat — à remplacer par la prochaine réalisation réelle.',
-    description: 'Fiche exemple au format exact des réalisations publiées ici : une réalisation réelle s’y présenterait avec son contexte, la démarche suivie et le résultat obtenu. Cette fiche volontairement générique est affichée pour illustrer le format ; aucun client, résultat ni métrique n’y est inventé.',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
-    focus: 'Format de fiche — exemple',
-    period: '2026',
-  },
 ]
 
 export type MethodIcon = 'search' | 'layout' | 'code' | 'check'

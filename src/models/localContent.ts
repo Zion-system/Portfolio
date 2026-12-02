@@ -19,9 +19,9 @@ import { projects as baseProjects, services as baseServices, type Project, type 
 export const PROJECTS_STORAGE_KEY = 'jeerry.admin.projects'
 export const SERVICES_STORAGE_KEY = 'jeerry.admin.services'
 const CONTENT_EVENT = 'jeerry:content'
-const SEED_FLAG = 'jeerry.content.seed-v3'
+const SEED_FLAG = 'jeerry.content.seed-v4'
 
-const FICTIVE_PROJECT_TITLES = new Set(['Kivu', 'Lumen', 'Shift', 'Mwezi'])
+const FICTIVE_PROJECT_TITLES = new Set(['Kivu', 'Lumen', 'Shift', 'Mwezi', 'Exemple illustratif'])
 const FICTIVE_SERVICE_TITLES = new Set([
   'Développement Full-Stack moderne',
   'Interfaces & expériences interactives',
