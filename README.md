@@ -6,7 +6,7 @@ Portfolio professionnel de **Jéerry Ndombi**, développeur Full-Stack basé à 
 
 - React + TypeScript
 - Vite
-- Tailwind CSS + DaisyUI Cupcake
+- Tailwind CSS v4
 - React Router
 - Framer Motion et GSAP
 - Three.js, React Three Fiber et Drei

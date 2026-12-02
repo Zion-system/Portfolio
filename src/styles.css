@@ -1,22 +1,9 @@
 @import "tailwindcss";
-@plugin "daisyui" {
-  themes: cupcake --default;
-}
 
 :root {
   --primary: #00DDB0;
-  --primary-dark: #19A88D;
-  --primary-light: #F9F7F3;
   --background: #F9F7F3;
-  --background-secondary: #F9F7F3;
   --text-primary: #101116;
-  --text-secondary: #41444F;
-  --border: #E8E8E5;
-  --admin-background: #101116;
-  --admin-sidebar: #101116;
-  --admin-surface: #101116;
-  --accent-purple: #19A88D;
-  --accent-yellow: #F5C84C;
 }
 
 @theme {

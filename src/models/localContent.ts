@@ -120,9 +120,6 @@ function snapshotFor<T extends { number: string }>(key: string, fallback: T[], s
   return value
 }
 
-export const readProjects = () => readCollection(PROJECTS_STORAGE_KEY, baseProjects, sanitizeProject)
-export const readServices = () => readCollection(SERVICES_STORAGE_KEY, baseServices, sanitizeService)
-
 function writeCollection<T extends { number: string }>(key: string, rows: T[], sanitize: (value: unknown, index: number) => T | null) {
   const cleaned = rows.map(sanitize).filter((entry): entry is T => Boolean(entry))
   window.localStorage.setItem(key, JSON.stringify(cleaned))
