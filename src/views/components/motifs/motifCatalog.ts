@@ -172,3 +172,6 @@ export const domainMotifs: DomainMotif[] = [
 ]
 
 export const motifCount = domainMotifs.length
+
+/** Recherche un motif par identifiant (sélecteur admin, rendu public). */
+export const motifById = (id?: string) => (id ? domainMotifs.find((motif) => motif.id === id) : undefined)

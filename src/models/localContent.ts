@@ -9,9 +9,11 @@
  * - Aucune donnée fictive n’est injectée : la base embarquée est vide.
  * - Le contenu est validé et réparé à la lecture (défense en profondeur).
  * - Les écritures notifient les abonnés (même onglet + autres onglets).
- * - Migration « seed-v2 » : les anciennes entrées de démonstration
- *   (Kivu, Lumen, Shift, Mwezi et les cinq services d’exemple) sont retirées
- *   du stockage local ; tout ajout réel déjà fait est conservé.
+ * - Migration « seed-v6 » : les anciennes entrées de démonstration
+ *   (Kivu, Lumen, Shift, Mwezi et les cinq services d’exemple) ainsi que les six
+ *   projets placeholder repris du modèle de référence (JÉERRY.DEV, REVIO, MUNISPORT,
+ *   AMATEUR2PRO, TRUCKFLOW, CLICK FAST) sont retirés du stockage local ;
+ *   tout ajout réel saisi ensuite est conservé.
  */
 import { useSyncExternalStore } from 'react'
 import { projects as baseProjects, services as baseServices, type Project, type Service, type ServiceTechnology } from './portfolio'
@@ -19,9 +21,9 @@ import { projects as baseProjects, services as baseServices, type Project, type 
 export const PROJECTS_STORAGE_KEY = 'jeerry.admin.projects'
 export const SERVICES_STORAGE_KEY = 'jeerry.admin.services'
 const CONTENT_EVENT = 'jeerry:content'
-const SEED_FLAG = 'jeerry.content.seed-v5'
+const SEED_FLAG = 'jeerry.content.seed-v6'
 
-const FICTIVE_PROJECT_TITLES = new Set(['Kivu', 'Lumen', 'Shift', 'Mwezi', 'Exemple illustratif'])
+const FICTIVE_PROJECT_TITLES = new Set(['Kivu', 'Lumen', 'Shift', 'Mwezi', 'Exemple illustratif', 'JÉERRY.DEV', 'REVIO', 'MUNISPORT', 'AMATEUR2PRO', 'TRUCKFLOW', 'CLICK FAST'])
 const FICTIVE_SERVICE_TITLES = new Set([
   'Développement Full-Stack moderne',
   'Interfaces & expériences interactives',
@@ -54,6 +56,10 @@ if (typeof window !== 'undefined' && !window.localStorage.getItem(SEED_FLAG)) {
 
 const isString = (value: unknown): value is string => typeof value === 'string'
 const cleanText = (value: unknown) => (isString(value) ? value.trim() : '')
+const cleanMotif = (value: unknown) => {
+  const motif = cleanText(value).toLowerCase()
+  return /^[a-z0-9-]{1,40}$/.test(motif) ? motif : ''
+}
 const cleanStringArray = (value: unknown) => (Array.isArray(value) ? value.filter(isString).map((entry) => entry.trim()).filter(Boolean) : [])
 const padNumber = (value: unknown, index: number) => {
   const raw = isString(value) ? value.trim() : String(index + 1)
@@ -78,6 +84,7 @@ export function sanitizeProject(value: unknown, index = 0): Project | null {
     githubUrl: cleanText(input.githubUrl) || undefined,
     badge: cleanText(input.badge) || undefined,
     image: cleanText(input.image) || undefined,
+    motif: cleanMotif(input.motif) || undefined,
   }
 }
 

@@ -23,6 +23,8 @@ export type Project = {
   badge?: string
   /** Chemin local de la capture du projet (projectsList.image). */
   image?: string
+  /** Identifiant du motif animé choisi dans le Motion Studio (/studio), ex. « esports ». */
+  motif?: string
 }
 
 export type FooterContent = {
@@ -210,86 +212,17 @@ export const navigation = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export const projects: Project[] = [
-  {
-    number: '01',
-    title: 'JÉERRY.DEV',
-    image: '/images/projects/jeerry-dev.jpg',
-    type: 'Produit · Web',
-    summary: 'Portfolio professionnel développé de bout en bout — accueil WebGL immersif, navigation multi-pages et espace d’administration local.',
-    description: 'Ce portfolio que tu parcours est développé en React, TypeScript et Vite : accueil immersif en constellation 3D (Three.js / React Three Fiber), routes publiques dédiées, transitions Framer Motion et espace d’administration 100 % local, sans backend simulé. Le code est public sur GitHub (dépôt Zion-System/Portfolio).',
-    tags: ['React', 'TypeScript', 'Vite', 'Three.js', 'Framer Motion'],
-    focus: 'Conception & Full-Stack',
-    period: '2026',
-    githubUrl: 'https://github.com/Zion-System/Portfolio',
-    badge: 'PROJET FULL-STACK',
-  },
-  {
-    number: '02',
-    title: 'REVIO',
-    image: '/images/projects/revio.jpg',
-    type: 'Web & NFC',
-    summary: 'Plateforme web de collecte d’avis clients en direct pour restaurants via cartes NFC. API REST sécurisée sous Laravel Sanctum et dashboard analytique temps réel React.',
-    description: 'Conception et développement complet de la plateforme web Revio, une solution de collecte d’avis clients pour restaurants via cartes NFC. J’ai développé et sécurisé l’API REST avec Laravel et Sanctum, modélisé la base de données relationnelle sous MySQL, et réalisé l’interface utilisateur interactive sous React, intégrant un tableau de bord de gestion pour les restaurateurs (suivi analytique, système d’alertes et modération des avis).',
-    tags: ['Laravel', 'React.js', 'Sanctum', 'MySQL', 'NFC', 'Tailwind CSS'],
-    focus: 'Solution SaaS & NFC',
-    period: '2026',
-    githubUrl: 'https://github.com/MoAmiine',
-    badge: 'PROJET FULL-STACK',
-  },
-  {
-    number: '03',
-    title: 'MUNISPORT',
-    image: '/images/projects/munisport.jpg',
-    type: 'Portail Municipal',
-    summary: 'Portail complet de réservation sportive municipale avec moteur de calcul tarifaire automatisé (Pass’Sport) et gestion des créneaux en temps réel.',
-    description: 'Développement d’un portail complet pour la ville, les associations et les citoyens : catalogue d’activités avec filtres avancés, calcul tarifaire automatisé (Pass’Sport, quotient familial, dégressivité), gestion des créneaux en temps réel et notifications de repêchage en file d’attente.',
-    tags: ['Node.js', 'PostgreSQL', 'EJS', 'find-my-way', 'CSS3', 'Architecture modulaire'],
-    focus: 'YouCode UM6P',
-    period: '2026',
-    githubUrl: 'https://github.com/MoAmiine/MuniSport',
-    badge: 'PROJET MAJEUR',
-  },
-  {
-    number: '04',
-    title: 'AMATEUR2PRO',
-    image: '/images/projects/amateur2pro.jpg',
-    type: 'E-Sports App',
-    summary: 'Plateforme web de tournois e-sports pour amateurs : création de championnats, gestion d’équipes, planification des matchs et scores.',
-    description: 'Développement d’une application web permettant la gestion complète de tournois e-sports pour joueurs amateurs : création de tournois, gestion des équipes, planification des matchs, saisie des scores et système d’annonces.',
-    tags: ['Laravel', 'Blade', 'Tailwind CSS', 'JavaScript', 'MySQL', 'MVC', 'UML'],
-    focus: 'YouCode UM6P',
-    period: '2026',
-    githubUrl: 'https://github.com/MoAmiine/Amateur2pro',
-    badge: 'APPLICATION WEB',
-  },
-  {
-    number: '05',
-    title: 'TRUCKFLOW',
-    image: '/images/projects/truckflow.jpg',
-    type: 'API Logistique',
-    summary: 'API RESTful de gestion de flotte de transport routier : contrôle des véhicules, conducteurs certifiés et assignation des tournées.',
-    description: 'API de gestion logistique pour les entreprises de transport de fret routier. Endpoints CRUD normalisés, traçabilité des missions et validation stricte.',
-    tags: ['Node.js', 'Express.js', 'RESTful API', 'JavaScript', 'Postman'],
-    focus: 'Projet Personnel',
-    period: '2026',
-    githubUrl: 'https://github.com/MoAmiine/TruckFlow',
-    badge: 'BACKEND API',
-  },
-  {
-    number: '06',
-    title: 'CLICK FAST',
-    image: '/images/projects/clickfast.jpg',
-    type: 'High Precision UI',
-    summary: 'Application web de benchmarking de réflexes visuels et moteurs mesurant le temps de réaction au milliseconde près.',
-    description: 'Spécification fonctionnelle & technique d’une application web de réflexes et précision. Mesure de latence haute précision avec window.performance.now() et transitions instantanées.',
-    tags: ['JavaScript (ES6+)', 'DOM High-Res API', 'CSS3 Keyframes'],
-    focus: 'YouCode Experiment',
-    period: '2026',
-    githubUrl: 'https://github.com/MoAmiine/Click-Fast',
-    badge: 'FRONTEND HIGH-PERF',
-  },
-]
+/**
+ * Réalisations publiées sur le site public.
+ *
+ * Volontairement VIDE par défaut : aucune réalisation fictive n’est ajoutée.
+ * Les projets réels sont saisis depuis l’espace d’administration (/admin →
+ * Projets) ; chaque réalisation peut y recevoir, en plus de ses faits,
+ * l’identifiant `motif` d’une animation du Motion Studio (/studio) — c’est
+ * l’administrateur qui choisit la scène qui illustre le projet.
+ */
+export const projects: Project[] = []
+
 
 export type MethodIcon = 'search' | 'layout' | 'code' | 'check'
 
