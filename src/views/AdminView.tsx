@@ -213,6 +213,7 @@ export default function AdminView() {
   const navigate = (nextPage: AdminPage) => {
     const nextPath = `/admin/${adminPathByPage[nextPage]}`
     window.history.pushState({}, '', nextPath)
+    window.scrollTo(0, 0)
     setPage(nextPage)
     setMenuOpen(false)
   }
@@ -223,7 +224,7 @@ export default function AdminView() {
     setAuthenticated(false)
   }
 
-  if (!authenticated) return <AdminLogin onSuccess={() => { setAuthenticated(true); navigate('dashboard') }} />
+  if (!authenticated) return <AdminLogin onSuccess={() => { window.scrollTo(0, 0); setAuthenticated(true); navigate('dashboard') }} />
 
   const pageContent = page === 'dashboard' ? <DashboardPage navigate={navigate} /> : page === 'projects' ? <ProjectsPage /> : page === 'services' ? <ServicesPage /> : page === 'messages' ? <MessagesPage /> : page === 'skills' ? <SkillsPage /> : page === 'media' ? <MediaPage /> : <SettingsPage />
 

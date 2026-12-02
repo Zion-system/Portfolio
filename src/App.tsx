@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { usePortfolioExperience } from './controllers/usePortfolioExperience'
 import AdminView from './views/AdminView'
 import PublicLayout from './views/public/PublicLayout'
@@ -8,11 +10,21 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
  * Routeur applicatif : les pages publiques et l'espace d'administration sont
  * séparés par des routes propres, sans ancres de navigation inter-page.
  */
+/** Repositionne la vue en haut à chaque route (React Router ne le fait pas). */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   const experience = usePortfolioExperience()
   const motionProps = { reducedMotion: experience.reducedMotion }
 
   return <BrowserRouter>
+    <ScrollToTop />
     <Routes>
       <Route element={<PublicLayout experience={experience} />}>
         <Route path="/" element={<HomePage {...motionProps} />} />
