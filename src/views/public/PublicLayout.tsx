@@ -8,7 +8,7 @@ type PublicLayoutProps = { experience: PortfolioExperience }
 
 /** Cadre partagé des pages publiques : navigation et footer sont communs, pas les compositions centrales. */
 export default function PublicLayout({ experience }: PublicLayoutProps) {
-  const { scrollYProgress, introRef, introProgressRef, cursorRef, cursorDotRef, introVisible, cursorMode, copied, copyEmail, scrollToTop, motionEnabled, setMotionEnabled } = experience
+  const { scrollYProgress, introRef, introProgressRef, cursorRef, cursorDotRef, introVisible, cursorMode, scrollToTop, motionEnabled, setMotionEnabled } = experience
   const location = useLocation()
 
   return <div data-theme="cupcake" className="min-h-screen overflow-x-clip bg-[#F9F7F3] text-[#101116] selection:bg-[#00DDB0]/30">
@@ -17,6 +17,6 @@ export default function PublicLayout({ experience }: PublicLayoutProps) {
     <div ref={cursorRef} className={`pointer-events-none fixed left-0 top-0 z-[140] hidden size-10 items-center justify-center rounded-full border border-[#00DDB0]/60 text-[0.54rem] font-bold uppercase tracking-[0.12em] mix-blend-multiply lg:flex ${cursorMode === 'project' ? 'size-16 bg-[#00DDB0]/20' : cursorMode === 'link' ? 'size-12 bg-[#19A88D]/20' : ''}`}><span>{cursorMode === 'project' ? 'view' : cursorMode === 'link' ? 'go' : ''}</span></div><div ref={cursorDotRef} className="pointer-events-none fixed left-0 top-0 z-[141] hidden size-1.5 rounded-full bg-[#101116] lg:block" />
     <div className={location.pathname === '/' ? 'home-dock-fallback' : undefined}><SiteHeader motionEnabled={motionEnabled} setMotionEnabled={setMotionEnabled} /></div>
     <main className={location.pathname === '/' ? 'pb-24 lg:pb-0' : 'pb-24 sm:pb-28'}><AnimatePresence mode="wait" initial={false}><motion.div key={location.pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.32, ease: 'easeOut' }}><Outlet /></motion.div></AnimatePresence></main>
-    <PortfolioFooter copied={copied} copyEmail={copyEmail} scrollToTop={scrollToTop} />
+    <PortfolioFooter scrollToTop={scrollToTop} />
   </div>
 }

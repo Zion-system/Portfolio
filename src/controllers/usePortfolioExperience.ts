@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import type { MotionValue } from 'framer-motion'
 import gsap from 'gsap'
-import { footerContent } from '../models/portfolio'
 
 /**
  * Contrôleur de l'expérience portfolio.
@@ -24,7 +23,6 @@ export function usePortfolioExperience() {
   const [introVisible, setIntroVisible] = useState(true)
   const [motionEnabled, setMotionEnabled] = useState(true)
   const [cursorMode, setCursorMode] = useState('idle')
-  const [copied, setCopied] = useState(false)
 
   // Timeline d'ouverture : la page se révèle après la progression de Jéerry.
   useEffect(() => {
@@ -93,17 +91,6 @@ export function usePortfolioExperience() {
     }
   }, [])
 
-  // Action du bouton copier du footer.
-  const copyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(footerContent.email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      setCopied(false)
-    }
-  }, [])
-
   // Retour haut de page utilisé par le bouton rond du footer.
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
@@ -121,8 +108,6 @@ export function usePortfolioExperience() {
     motionEnabled,
     setMotionEnabled,
     cursorMode,
-    copied,
-    copyEmail,
     scrollToTop,
   }
 }
