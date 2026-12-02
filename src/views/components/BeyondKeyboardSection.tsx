@@ -6,8 +6,7 @@ export default function BeyondKeyboardSection() {
   return (
     <section id="beyond" className="border-b border-[#101116]/15 bg-[#F9F7F3] py-28 text-[#101116] md:py-40">
       <div className="mx-auto w-[calc(100%-2rem)] max-w-[90rem] sm:w-[calc(100%-3rem)]">
-        <div className="grid gap-8 border-b border-[#101116]/20 pb-10 lg:grid-cols-[0.35fr_1fr] lg:items-end">
-          <p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#00DDB0]">04 / Au-delà du clavier</p>
+        <div className="border-b border-[#101116]/20 pb-10">
           <div><h2 className="max-w-5xl text-[clamp(3.8rem,8vw,9rem)] font-black leading-[0.76] tracking-[-0.11em]">Un regard<br /><span className="text-[#00DDB0]">en dehors du code.</span></h2><p className="mt-8 max-w-lg text-base leading-7 text-[#41444F]">Une personnalité, de la curiosité et l’envie d’apprendre avec les autres. Le produit reste humain avant de devenir technique.</p></div>
         </div>
 

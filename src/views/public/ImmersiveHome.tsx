@@ -126,7 +126,7 @@ export default function ImmersiveHome({ reducedMotion }: ImmersiveHomeProps) {
       </div>
       <HomeSpatialNavigation />
       <div className="home-immersive__scroll-cue" aria-hidden="true"><span className="home-immersive__scroll-line" /><span>Faire défiler pour explorer</span></div>
-      <div className="home-immersive__coordinates" aria-hidden="true"><span>04°16′S</span><span>15°17′E</span></div>
+      <div className="home-immersive__coordinates" aria-hidden="true"><span>04°16′S</span><span>15°15′E</span></div>
     </div>
   </section>
 }

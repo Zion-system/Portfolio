@@ -25,10 +25,8 @@ export default function ServicesSection() {
   const reducedMotion = useReducedMotion() ?? false
 
   return (
-    <section id="services" className="border-b border-[#101116]/15 bg-[#F9F7F3] py-28 text-[#101116] md:py-40" aria-labelledby="services-title">
+    <section id="services" className="border-b border-[#101116]/15 bg-[#F9F7F3] py-28 text-[#101116] md:py-40" aria-label="Services">
       <div className="mx-auto w-[calc(100%-2rem)] max-w-[90rem] sm:w-[calc(100%-3rem)]">
-        <div className="grid gap-8 border-b border-[#101116]/20 pb-10 lg:grid-cols-[0.35fr_1fr] lg:items-end"><p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#00DDB0]">02 / Ce que je construis</p><div><h2 id="services-title" className="max-w-5xl text-[clamp(3.8rem,8vw,9rem)] font-black leading-[0.77] tracking-[-0.11em]">Des systèmes<br /><span className="text-[#00DDB0]">qui tiennent.</span></h2><p className="mt-8 max-w-lg text-base leading-7 text-[#41444F]">Du besoin métier à la mise en ligne, chaque service associe structure, interface et attention portée aux usages.</p></div></div>
-
         <div className="mt-12 border-t border-[#101116]/20">
           {services.map((service, index) => {
             const isOpen = openService === service.number
