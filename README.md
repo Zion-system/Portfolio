@@ -32,7 +32,8 @@ npm run preview
 - `/projets` — galerie des réalisations
 - `/projets/:slug` — détail dynamique d’un projet
 - `/a-propos` — présentation et méthode
-- `/contact` — formulaire de contact
+- `/contact` — page de contact (CTA email, téléphone, localisation ; formulaire connecté prévu dans une prochaine étape)
+- `/studio` — Motion Studio interne (hors navigation, noindex) : catalogue des motifs d’animation par domaine
 
 ## Administration locale
 
@@ -46,3 +47,13 @@ npm run preview
 - `/admin/parametres`
 
 L’espace d’administration fonctionne localement avec `localStorage`. Aucun backend n’est simulé.
+
+## Configuration
+
+Copier `.env.example` vers `.env` et compléter depuis le tableau de bord Supabase / Vercel.
+Aucun secret ne doit être committé (`.env*` est ignoré par git). Voir `.env.example` pour la liste des variables (front, Vercel Functions, Edge Function `send-alert`).
+
+## Sécurité
+
+- `robots.txt` exclut `/admin`, `/api` et `/studio` des moteurs.
+- L’authentification admin réelle (Supabase Auth + MFA) remplace l’ancienne session purement locale — voir la roadmap dans le dépôt.

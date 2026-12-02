@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api
+Disallow: /studio
+
+# Sitemap: à renseigner avec le domaine définitif après déploiement Vercel.
