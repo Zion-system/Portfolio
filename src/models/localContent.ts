@@ -14,12 +14,12 @@
  *   du stockage local ; tout ajout réel déjà fait est conservé.
  */
 import { useSyncExternalStore } from 'react'
-import { projects as baseProjects, services as baseServices, type Project, type Service } from './portfolio'
+import { projects as baseProjects, services as baseServices, type Project, type Service, type ServiceTechnology } from './portfolio'
 
 export const PROJECTS_STORAGE_KEY = 'jeerry.admin.projects'
 export const SERVICES_STORAGE_KEY = 'jeerry.admin.services'
 const CONTENT_EVENT = 'jeerry:content'
-const SEED_FLAG = 'jeerry.content.seed-v4'
+const SEED_FLAG = 'jeerry.content.seed-v5'
 
 const FICTIVE_PROJECT_TITLES = new Set(['Kivu', 'Lumen', 'Shift', 'Mwezi', 'Exemple illustratif'])
 const FICTIVE_SERVICE_TITLES = new Set([
@@ -28,6 +28,8 @@ const FICTIVE_SERVICE_TITLES = new Set([
   'Architecture & bases de données',
   'Déploiement & qualité',
   'Sécurité web applicative',
+  'Développement d’applications web Full-Stack',
+  'Interfaces & expériences 3D',
 ])
 
 // Migration douce et unique : on retire uniquement les entrées de démo connues.
@@ -77,6 +79,15 @@ export function sanitizeProject(value: unknown, index = 0): Project | null {
   }
 }
 
+const cleanTechnologies = (value: unknown): ServiceTechnology[] | undefined => {
+  if (!Array.isArray(value)) return undefined
+  const rows = value
+    .filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === 'object')
+    .map((entry) => ({ name: cleanText(entry.name), role: cleanText(entry.role) }))
+    .filter((entry) => entry.name)
+  return rows.length ? rows : undefined
+}
+
 export function sanitizeService(value: unknown, index = 0): Service | null {
   if (!value || typeof value !== 'object') return null
   const input = value as Record<string, unknown>
@@ -87,9 +98,11 @@ export function sanitizeService(value: unknown, index = 0): Service | null {
     title,
     subtitle: cleanText(input.subtitle) || undefined,
     description: cleanText(input.description),
+    longDescription: cleanText(input.longDescription) || undefined,
     tags: cleanStringArray(input.tags),
     details: cleanStringArray(input.details),
     deliverables: cleanStringArray(input.deliverables),
+    technologies: cleanTechnologies(input.technologies),
   }
 }
 

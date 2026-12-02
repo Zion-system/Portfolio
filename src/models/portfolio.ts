@@ -29,55 +29,168 @@ export type FooterContent = {
   copyright: string
 }
 
+export type ServiceTechnology = {
+  name: string
+  /** Rôle de la technologie, comme dans servicesData.technologies[].role. */
+  role: string
+}
+
 export type Service = {
   number: string
   title: string
   /** Promesse courte affichée sous le titre (type « subtitle » de servicesData). */
   subtitle?: string
   description: string
+  /** Paragraphe étendu affiché à l’ouverture (type « longDescription »). */
+  longDescription?: string
   tags: string[]
   details: string[]
   deliverables: string[]
+  /** Technologies mobilisées avec leur rôle (servicesData.technologies). */
+  technologies?: ServiceTechnology[]
 }
 
 /**
  * Services publiés sur le site public.
  *
- * Aucune prestation n’est préremplie : la collection est volontairement
- * vide (aucune donnée fictive). L’espace d’administration alimente le
- * stockage local, et le pont `models/localContent.ts` publie le contenu.
+ * Structure et contenus repris à l’identique de `servicesData` du portfolio
+ * de référence (Mohamed Amine Teljaoui, src/data/portfolioData.js) — tels
+ * quels, jamais inventés ici — comme base éditable : chaque prestation se
+ * remplace depuis l’espace d’administration (/admin → Services).
  */
 export const services: Service[] = [
   {
-    number: '01',
-    title: 'Développement d’applications web Full-Stack',
-    subtitle: 'Du besoin métier au produit en ligne',
-    description: 'Conception et développement complet d’applications web : analyse du besoin avec UML, architecture MVC, APIs REST sécurisées selon OWASP, interfaces React performantes, conteneurisation Docker et tests API avec Postman.',
-    tags: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
+    number: '001',
+    title: 'DÉVELOPPEMENT FULL-STACK MERN',
+    subtitle: 'Applications web end-to-end ultra-réactives & scalables',
+    description: 'Conception complète d’applications web modernes associant la puissance asynchrone de Node.js / Express, la flexibilité NoSQL de MongoDB et l’interactivité dynamique de React.js.',
+    longDescription: 'Je conçois et déploie des architectures MERN modulaires et scalables prêtes pour la production. Chaque composant est optimisé : gestion d’état centralisée côté client, routage performant, API RESTful sécurisée avec middlewares de validation, et schémas NoSQL Mongoose pensés pour les performances de lecture/écriture.',
+    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Docker'],
     details: [
-      'Analyse et spécifications avec UML',
-      'Architecture MVC & bases SQL / NoSQL',
-      'APIs REST Node.js ou Laravel',
-      'Sécurité intégrée selon OWASP',
-      'Conteneurisation Docker',
-      'Tests API avec Postman',
+      'Application Single Page (SPA) ultra-rapide avec React.js',
+      'API RESTful modulaire et haute disponibilité sous Node.js & Express',
+      'Schémas NoSQL MongoDB avec validation de schéma et indexation',
+      'Authentification robuste par JWT et cookies SameSite sécurisés',
+      'Architecture Clean Code découplée et documentée',
     ],
-    deliverables: ['Application déployée', 'Code source', 'Documentation technique'],
+    deliverables: [],
+    technologies: [
+      { name: 'React.js', role: 'Interface utilisateur dynamique & composants réactifs' },
+      { name: 'Node.js', role: 'Moteur d’exécution backend asynchrone haute performance' },
+      { name: 'Express.js', role: 'Framework API REST & chaîne de middlewares' },
+      { name: 'MongoDB', role: 'Base de données NoSQL scalable & agrégations' },
+      { name: 'Docker', role: 'Conteneurisation de la stack MERN' },
+    ],
   },
   {
-    number: '02',
-    title: 'Interfaces & expériences 3D',
-    subtitle: 'WebGL léger, design et performance',
-    description: 'Interfaces modernes et expériences interactives — portfolios, sites vitrines et outils métier — avec des scènes WebGL légères en Three.js, des animations soignées et une attention stricte à la performance et à l’accessibilité.',
-    tags: ['React', 'TypeScript', 'Three.js', 'Figma'],
+    number: '002',
+    title: 'DEVOPS, DOCKER & CONTENEURISATION',
+    subtitle: 'Environnements isolés, reproductibles et déploiements fiables',
+    description: 'Conteneurisation complète de vos architectures multi-services avec Docker & Docker Compose pour des déploiements fluides, sans friction et strictement reproductibles.',
+    longDescription: 'Éliminez définitivement les écarts entre les environnements de développement et de production. Élaboration de Dockerfiles multi-stage ultra-légers, orchestration de microservices (frontend React, API Node/Laravel, bases MongoDB/PostgreSQL) avec Docker Compose et mise en place de flux d’automatisation Git.',
+    tags: ['Docker', 'Docker Compose', 'DevOps', 'Git', 'GitHub Actions', 'Linux'],
     details: [
-      'Direction artistique et design d’interface',
-      'React + Three.js / React Three Fiber',
-      'Animations Framer Motion & GSAP',
-      'Accessibilité et reduced-motion',
-      'Optimisation des performances',
+      'Dockerfiles optimisés en multi-stage build pour des images minimales',
+      'Orchestration multi-conteneurs avec Docker Compose',
+      'Isolation des réseaux virtuels et volumes persistants pour les bases',
+      'Gestion sécurisée des variables d’environnement (.env)',
+      'Configuration de reverse-proxy Nginx et certificats SSL',
     ],
-    deliverables: ['Interface responsive', 'Composants réutilisables', 'Build de production optimisé'],
+    deliverables: [],
+    technologies: [
+      { name: 'Docker', role: 'Conteneurisation et standardisation d’environnements' },
+      { name: 'Git', role: 'Gestion de versions & automatisation' },
+      { name: 'Node.js', role: 'Applications serveur conteneurisées' },
+      { name: 'MongoDB', role: 'Stockage persistant isolé en conteneur' },
+    ],
+  },
+  {
+    number: '003',
+    title: 'BASES DE DONNÉES MONGODB & SQL',
+    subtitle: 'Architecture NoSQL MongoDB, PostgreSQL & Modélisation UML',
+    description: 'Conception, modélisation relationnelle et NoSQL optimisée. Structuration des collections MongoDB, requêtes PostgreSQL complexes, indexation et diagrammes UML.',
+    longDescription: 'La fiabilité d’une plateforme repose sur la modélisation de ses données. J’élabore des schémas NoSQL performants avec MongoDB adaptés aux gros volumes et flux temps réel, ainsi que des schémas relationnels normalisés en 3NF sous PostgreSQL et MySQL. Chaque base est étayée par une modélisation UML rigoureuse (DC & DCU).',
+    tags: ['MongoDB NoSQL', 'PostgreSQL', 'SQL / MySQL', 'Modélisation UML', 'Indexation'],
+    details: [
+      'Modélisation de collections NoSQL et pipelines d’agrégation MongoDB',
+      'Schémas relationnels normalisés (3NF) sous PostgreSQL & MySQL',
+      'Diagrammes de classes UML et cas d’utilisation (DC & DCU)',
+      'Stratégies d’indexation pour réduire la latence des requêtes',
+      'Sécurité des accès, intégrité référentielle et transactions ACID',
+    ],
+    deliverables: [],
+    technologies: [
+      { name: 'MongoDB', role: 'Base de données NoSQL documents & haute scalabilité' },
+      { name: 'PostgreSQL', role: 'SGBD relationnel avancé & intégrité stricte' },
+      { name: 'Node.js', role: 'Connecteurs ODM Mongoose & requêtage asynchrone' },
+      { name: 'Docker', role: 'Déploiement de bases isolées en conteneurs' },
+    ],
+  },
+  {
+    number: '004',
+    title: 'BACKEND & ARCHITECTURE LARAVEL',
+    subtitle: 'APIs RESTful sécurisées, architecture MVC & Laravel Sanctum',
+    description: 'Développement d’applications et d’APIs d’entreprise robustes avec PHP 8 et Laravel. Architecture MVC rigoureuse, contrôle d’accès basé sur les rôles et authentification Sanctum.',
+    longDescription: 'Conception de backends structurés et extensibles avec le framework PHP le plus éprouvé de l’industrie. Création d’APIs RESTful documentées, intégration de middlewares personnalisés, validation stricte des requêtes entrantes avec Form Requests et modélisation relationnelle avec Eloquent ORM.',
+    tags: ['Laravel', 'PHP 8', 'Sanctum Auth', 'MySQL', 'Architecture MVC', 'SOLID'],
+    details: [
+      'Architecture logicielle MVC stricte respectant les principes SOLID',
+      'APIs RESTful sécurisées avec authentification Laravel Sanctum',
+      'Gestion des rôles et permissions (RBAC) via Policies et Gates',
+      'Contrôle et validation stricte des formulaires et requêtes',
+      'Tests d’API complets avec Postman',
+    ],
+    deliverables: [],
+    technologies: [
+      { name: 'Laravel', role: 'Framework backend PHP d’entreprise' },
+      { name: 'PHP 8', role: 'Langage backend moderne typé' },
+      { name: 'PostgreSQL', role: 'Base de données relationnelle robuste' },
+      { name: 'Docker', role: 'Environnement d’exécution isolé' },
+    ],
+  },
+  {
+    number: '005',
+    title: 'SÉCURITÉ WEB APPLICATIVE (OWASP)',
+    subtitle: 'Protection préventive contre les vulnérabilités XSS, CSRF & injections',
+    description: 'Audit et blindage de vos applications web selon les standards OWASP. Mise en place de Content Security Policy (CSP), cookies SameSite sécurisés et validation des flux entrants.',
+    longDescription: 'La sécurité n’est pas une couche optionnelle ajoutée après coup, mais un principe d’ingénierie intégré dès la première ligne de code. J’implémente des défenses actives contre l’altération de sessions, l’injection de scripts (XSS), la falsification de requêtes (CSRF) et les fuites d’en-têtes HTTP sensibles.',
+    tags: ['OWASP Top 10', 'Atténuation XSS', 'Tokens CSRF', 'CSP Headers', 'SameSite'],
+    details: [
+      'Atténuation systématique des vulnérabilités Cross-Site Scripting (XSS)',
+      'Protection anti-CSRF avec synchronisation et rotation des tokens',
+      'En-têtes HTTP sécurisés (Content-Security-Policy, HSTS, X-Frame-Options)',
+      'Gestion de sessions avec cookies HttpOnly, Secure & SameSite=Strict',
+      'Sanitisation et filtrage strict des données entrantes',
+    ],
+    deliverables: [],
+    technologies: [
+      { name: 'Node.js', role: 'Middlewares Helmet, validation & rate-limiting' },
+      { name: 'Express.js', role: 'Sécurisation de la chaîne de routage HTTP' },
+      { name: 'MongoDB', role: 'Protection contre les injections NoSQL' },
+      { name: 'Laravel', role: 'Protections CSRF & XSS natives du framework' },
+    ],
+  },
+  {
+    number: '006',
+    title: 'INTERFACES REACT, VUE & DESIGN SYSTEMS',
+    subtitle: 'Expériences utilisateur immersives, fluides et pixel-perfect',
+    description: 'Création d’interfaces web ultra-dynamiques avec React.js, Tailwind CSS et Vue.js. Micro-interactions fluides, responsive design absolu et stockage local via l’API Web Storage.',
+    longDescription: 'Développement d’interfaces visuellement percutantes inspirées des standards éditoriaux internationaux. Accessibilité soignée, animations 60 FPS fluides, composants atomiques réutilisables et persistance d’état côté client avec l’API Web Storage (localStorage / sessionStorage).',
+    tags: ['Tailwind CSS', 'Vue.js', 'Bootstrap', 'Web Storage API', 'Responsive UI'],
+    details: [
+      'Intégration d’interfaces pixel-perfect sur-mesure',
+      'Design systems modulaires et réutilisables avec Tailwind CSS',
+      'Animations interactives fluides 60 FPS',
+      'Persistance d’état côté client via l’API Web Storage',
+      'Ergonomie responsive irréprochable sur mobile, tablette et desktop',
+    ],
+    deliverables: [],
+    technologies: [
+      { name: 'React.js', role: 'Composants d’interface réactifs & hooks' },
+      { name: 'Tailwind CSS', role: 'Stylisation utilitaire moderne & design system' },
+      { name: 'Vue.js', role: 'Interfaces modulaires réactives' },
+      { name: 'JavaScript ES6+', role: 'Logique frontend moderne & API Web Storage' },
+    ],
   },
 ]
 
