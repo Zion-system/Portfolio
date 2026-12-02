@@ -15,6 +15,7 @@ type MotionProps = { reducedMotion: boolean }
 
 function ArrowIcon() { return <svg aria-hidden="true" viewBox="0 0 18 18" className="size-4 fill-none stroke-current stroke-[1.6] stroke-linecap-round stroke-linejoin-round"><path d="M4 14 14 4m0 0H6.5M14 4v7.5" /></svg> }
 function SceneFallback() { return <div className="absolute inset-0 grid place-items-center text-[0.6rem] font-bold uppercase tracking-[0.16em] text-[#29AFA0]/70"><span className="size-14 animate-pulse border border-[#01E1AA]/70 bg-[#01E1AA]/20" /><span className="absolute mt-24">initialisation 3D…</span></div> }
+function SilentSceneFallback() { return <div className="absolute inset-0 grid place-items-center"><span className="size-16 animate-pulse rounded-full border border-[#01E1AA]/60 bg-[#01E1AA]/15 shadow-[0_0_4rem_rgba(1,225,170,0.24)]" /></div> }
 function ProjectVisual({ variant, reducedMotion }: { variant: typeof projectVariants[number]; reducedMotion: boolean }) { return <div className="absolute inset-0"><Suspense fallback={<SceneFallback />}><InteractiveScene variant={variant} reducedMotion={reducedMotion} /></Suspense></div> }
 function slugify(title: string) { return title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') }
 function projectPath(project: Project) { return `/projets/${slugify(project.title)}` }
@@ -24,10 +25,11 @@ function PageHero({ eyebrow, title, description, variant = 'orbit', reducedMotio
 }
 
 function HomePage({ reducedMotion }: MotionProps) {
-  return <section className="relative isolate min-h-[calc(100svh-4rem)] overflow-hidden border-b border-[#0B0F1A]/15 bg-[#0C0D18] text-[#FDFBF7]">
-    {/* L'accueil reste une page autonome : les contenus détaillés vivent sur leurs routes dédiées. */}
-    <div className="absolute inset-y-0 right-0 w-full lg:w-[58%]"><div className="absolute inset-0 bg-[radial-gradient(circle_at_55%_48%,rgba(1,225,170,0.25),transparent_28%),radial-gradient(circle_at_80%_25%,rgba(139,92,246,0.2),transparent_22%)]" /><Suspense fallback={<SceneFallback />}><OrbitalScene reducedMotion={reducedMotion} /></Suspense></div>
-    <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] w-[calc(100%-2rem)] max-w-[90rem] flex-col justify-between py-12 sm:w-[calc(100%-3rem)] sm:py-16"><div className="max-w-2xl"><p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[#01E1AA]">Jéerry Ndombi · développeur Full-Stack</p><h1 className="mt-8 max-w-4xl text-[clamp(4rem,10vw,10.5rem)] font-black leading-[0.76] tracking-[-0.12em]">Je transforme<br /><span className="text-[#01E1AA]">les idées</span><br />en produits.</h1><p className="mt-8 max-w-md text-base leading-7 text-white/65 sm:text-lg">Interfaces, applications web et expériences 3D conçues avec méthode pour rendre les produits numériques plus clairs et plus utiles.</p><div className="mt-8 flex flex-wrap gap-x-7 gap-y-3"><Link to="/projets" className="inline-flex items-center gap-3 border-b border-[#01E1AA] pb-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-[#01E1AA] transition hover:gap-5" data-cursor="link">Voir les projets <ArrowIcon /></Link><Link to="/contact" className="inline-flex items-center gap-3 border-b border-white/30 pb-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-white/70 transition hover:border-white hover:text-white" data-cursor="link">Échanger <ArrowIcon /></Link></div></div><div className="grid gap-5 border-t border-white/15 pt-5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-white/45 sm:grid-cols-3"><span><i className="mr-2 inline-block size-1.5 bg-[#01E1AA]" />Ouvert aux CDI / CDD</span><span>Basé à Brazzaville · Congo</span><span className="sm:text-right">Choisir une page dans la navigation ↓</span></div></div>
+  return <section className="relative isolate min-h-[calc(100svh-1rem)] overflow-hidden border-b border-white/10 bg-[#0C0D18]" aria-label="Animation 3D d’accueil">
+    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(1,225,170,0.23),transparent_32%),radial-gradient(circle_at_82%_22%,rgba(139,92,246,0.18),transparent_24%)]" aria-hidden="true" />
+    <div className="absolute inset-0"><Suspense fallback={<SilentSceneFallback />}><OrbitalScene reducedMotion={reducedMotion} /></Suspense></div>
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0C0D18]/60 to-transparent" aria-hidden="true" />
+    <h1 className="sr-only">Jéerry Ndombi — développeur Full-Stack</h1>
   </section>
 }
 
