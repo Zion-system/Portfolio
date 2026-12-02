@@ -19,7 +19,7 @@ import { projects as baseProjects, services as baseServices, type Project, type 
 export const PROJECTS_STORAGE_KEY = 'jeerry.admin.projects'
 export const SERVICES_STORAGE_KEY = 'jeerry.admin.services'
 const CONTENT_EVENT = 'jeerry:content'
-const SEED_FLAG = 'jeerry.content.seed-v2'
+const SEED_FLAG = 'jeerry.content.seed-v3'
 
 const FICTIVE_PROJECT_TITLES = new Set(['Kivu', 'Lumen', 'Shift', 'Mwezi'])
 const FICTIVE_SERVICE_TITLES = new Set([
@@ -31,6 +31,8 @@ const FICTIVE_SERVICE_TITLES = new Set([
 ])
 
 // Migration douce et unique : on retire uniquement les entrées de démo connues.
+// Si une collection se retrouve vide après purge, la clé est supprimée pour laisser
+// place aux données de base (les deux exemples publiés) plutôt que de figer un vide.
 if (typeof window !== 'undefined' && !window.localStorage.getItem(SEED_FLAG)) {
   for (const [key, titles] of [[PROJECTS_STORAGE_KEY, FICTIVE_PROJECT_TITLES], [SERVICES_STORAGE_KEY, FICTIVE_SERVICE_TITLES]] as const) {
     try {
@@ -39,7 +41,8 @@ if (typeof window !== 'undefined' && !window.localStorage.getItem(SEED_FLAG)) {
       const rows: unknown = JSON.parse(raw)
       if (!Array.isArray(rows)) continue
       const kept = rows.filter((row) => row && typeof row === 'object' && typeof (row as { title?: unknown }).title === 'string' && !titles.has((row as { title: string }).title))
-      window.localStorage.setItem(key, JSON.stringify(kept))
+      if (kept.length === 0) window.localStorage.removeItem(key)
+      else window.localStorage.setItem(key, JSON.stringify(kept))
     } catch {
       /* stockage illisible : on laisse en l’état pour ne jamais perdre de données utilisateur */
     }
@@ -68,6 +71,9 @@ export function sanitizeProject(value: unknown, index = 0): Project | null {
     description: cleanText(input.description),
     tags: cleanStringArray(input.tags),
     focus: cleanText(input.focus) || 'Projet',
+    summary: cleanText(input.summary) || undefined,
+    period: cleanText(input.period) || undefined,
+    githubUrl: cleanText(input.githubUrl) || undefined,
   }
 }
 
