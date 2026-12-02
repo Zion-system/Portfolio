@@ -1,0 +1,26 @@
+# Dependencies and workspace caches
+node_modules/
+.npm/
+.agents/
+.claude/
+
+# Build output
+dist/
+.vite/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local editor files
+.vscode/
+.idea/
+
+# User-provided reference uploads are not application assets
+uploads/

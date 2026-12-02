@@ -1,0 +1,45 @@
+import { lazy, Suspense, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { services } from '../../models/portfolio'
+
+const InteractiveScene = lazy(() => import('../../components/InteractiveScene'))
+const serviceVariants = ['stack', 'orbit', 'dashboard', 'gallery', 'stack'] as const
+
+function ArrowUpRight({ open = false }: { open?: boolean }) {
+  return <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 fill-none stroke-current stroke-[1.5] stroke-linecap-round stroke-linejoin-round transition duration-300 ${open ? 'rotate-45' : ''}`}><path d="M3.5 12.5 12 4m0 0H5.75M12 4v6.25" /></svg>
+}
+
+function VisualFallback() {
+  return <div className="grid h-full place-items-center bg-[#B9F4E2] text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#29AFA0]">3D</div>
+}
+
+/**
+ * Services en lignes éditoriales : une ligne fine, un titre dominant, une
+ * composition WebGL et un accès aux détails. Aucune grille de cartes ne vient
+ * interrompre la lecture verticale.
+ */
+export default function ServicesSection() {
+  const [openService, setOpenService] = useState<string | null>(null)
+  const [activeService, setActiveService] = useState(0)
+  const reducedMotion = useReducedMotion() ?? false
+
+  return (
+    <section id="services" className="border-b border-[#0B0F1A]/15 bg-[#B9F4E2] py-28 text-[#0B0F1A] md:py-40" aria-labelledby="services-title">
+      <div className="mx-auto w-[calc(100%-2rem)] max-w-[90rem] sm:w-[calc(100%-3rem)]">
+        <div className="grid gap-8 border-b border-[#0B0F1A]/20 pb-10 lg:grid-cols-[0.35fr_1fr] lg:items-end"><p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em] text-[#01E1AA]">02 / Ce que je construis</p><div><h2 id="services-title" className="max-w-5xl text-[clamp(3.8rem,8vw,9rem)] font-black leading-[0.77] tracking-[-0.11em]">Des systèmes<br /><span className="text-[#01E1AA]">qui tiennent.</span></h2><p className="mt-8 max-w-lg text-base leading-7 text-[#41444F]">Du besoin métier à la mise en ligne, chaque service associe structure, interface et attention portée aux usages.</p></div></div>
+
+        <div className="mt-12 border-t border-[#0B0F1A]/20">
+          {services.map((service, index) => {
+            const isOpen = openService === service.number
+            const detailsId = `service-details-${service.number}`
+            return <motion.article key={service.number} onPointerEnter={() => setActiveService(index)} onFocusCapture={() => setActiveService(index)} className={`group border-b border-[#0B0F1A]/20 py-7 transition-colors md:py-10 ${isOpen ? 'bg-white/35' : 'hover:bg-white/25'}`} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.5, delay: index * 0.05 }}>
+              <div className="grid gap-7 lg:grid-cols-[4.5rem_minmax(0,1fr)_15rem_4rem] lg:items-center lg:gap-8"><span className="font-mono text-sm font-bold text-[#01E1AA]">{service.number}</span><div><button type="button" className="text-left" onClick={() => setOpenService(isOpen ? null : service.number)} aria-expanded={isOpen} aria-controls={detailsId}><h3 className="text-[clamp(1.65rem,3.2vw,3.45rem)] font-black leading-[0.88] tracking-[-0.07em] transition group-hover:text-[#01E1AA]">{service.title}</h3></button><p className="mt-4 max-w-2xl text-sm leading-7 text-[#41444F]/80">{service.description}</p><p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.1em] text-[#41444F]/55">{service.tags.join('  /  ')}</p></div><div className="relative h-28 border-l border-[#0B0F1A]/15 pl-4 lg:h-36">{activeService === index ? <Suspense fallback={<VisualFallback />}><InteractiveScene variant={serviceVariants[index]} reducedMotion={reducedMotion} /></Suspense> : <div className="grid h-full place-items-center bg-[#B9F4E2]/60 text-[0.55rem] font-bold uppercase tracking-[0.12em] text-[#29AFA0]/60">survol / 3D</div>}<span className="absolute bottom-0 left-4 font-mono text-[0.54rem] uppercase tracking-[0.1em] text-[#41444F]/45">interaction / {service.number}</span></div><button type="button" className="flex size-10 items-center justify-center border border-[#0B0F1A]/20 text-[#0B0F1A] transition hover:border-[#01E1AA] hover:bg-[#01E1AA] hover:text-white" onClick={() => setOpenService(isOpen ? null : service.number)} aria-label={`${isOpen ? 'Fermer' : 'Voir les détails de'} ${service.title}`} aria-expanded={isOpen} aria-controls={detailsId}><ArrowUpRight open={isOpen} /></button></div>
+              <AnimatePresence initial={false}>{isOpen && <motion.div id={detailsId} className="mt-8 border-t border-[#0B0F1A]/15 pt-8 lg:ml-[4.5rem]" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.35 }}><div className="grid gap-10 lg:grid-cols-[1fr_0.7fr]"><div><p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.14em] text-[#01E1AA]">Ce qui est compris</p><ul className="mt-5 grid gap-3 sm:grid-cols-2">{service.details.map((detail) => <li key={detail} className="flex gap-3 text-sm leading-6 text-[#41444F]"><span className="mt-2 size-1.5 shrink-0 bg-[#01E1AA]" />{detail}</li>)}</ul></div><div><p className="font-mono text-[0.6rem] font-bold uppercase tracking-[0.14em] text-[#01E1AA]">Livrables possibles</p><p className="mt-5 text-sm leading-7 text-[#41444F]">{service.deliverables.join('  /  ')}</p><Link to="/contact" className="mt-7 inline-flex items-center gap-2 border-b border-[#01E1AA] pb-2 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-[#01E1AA]" data-cursor="link">Parler de ce besoin <ArrowUpRight /></Link></div></div></motion.div>}</AnimatePresence>
+            </motion.article>
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
