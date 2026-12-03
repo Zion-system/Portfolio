@@ -12,9 +12,13 @@ dans ce dossier.
    ⚠️ Active RLS **sans aucune politique** : après 0001, `anon` et
    `authenticated` ne lisent/écrivent rien. C'est voulu — les politiques
    arrivent en 0002.
-2. **`migrations/0002_rls.sql`** — politiques RLS + stockage (Storage).
-   **Étape 2 de la mission, pas encore là.** Ne jamais exposer le site au
-   public avec base remplie tant que 0002 n'est pas appliqué.
+2. **`migrations/0002_rls.sql`** — politiques RLS + buckets Storage
+   (`media` public-read / `private` admin). À appliquer après 0001 ;
+   indépendant de 0003. Vérification :
+   `select tablename, policyname from pg_policies where schemaname in ('public','storage') order by 1, 2;`
+   et `select id, public, file_size_limit from storage.buckets;`
+   `npm run test` (tests/rls.test.ts) rejoue 0001 + 0002 sur un Postgres
+   jetable et valide la matrice d'accès en 29 tests.
 3. **Activer pg_cron** dans le dashboard : Database → Extensions → `pg_cron`.
 4. **`migrations/0003_retention.sql`** — agrégation quotidienne dans
    `daily_stats` + purge rétention (events/sessions 12 mois,
@@ -83,7 +87,7 @@ c.-à-d. MFA TOTP vérifié — jamais seulement côté React).
 | `authenticated` | `SELECT` sur `audit_log`, `security_events`, `visitor_sessions`, `events`, `daily_stats` (lecture seule) + `SELECT/INSERT/UPDATE/DELETE` sur `projects`, `services`, `site_settings`, `blocked_ips` + `SELECT/UPDATE/DELETE` sur `contact_messages` |
 | `service_role` | `ALL` — uniquement dans les Vercel Functions, jamais côté navigateur |
 | `rate_limits` | aucun rôle API — via RPC `rate_limit_hit()` en `service_role` |
-| `admin_users` | aucun rôle API — géré en SQL ; `is_admin()` est `SECURITY DEFINER` |
+| `admin_users` | aucun accès API (aucune policy ; privilèges révoqués) — géré en SQL ; `is_admin()` est `SECURITY DEFINER` |
 | vues `v_*` | jamais `anon` ; `authenticated` en lecture |
 
 Rappel : `GRANT` décide des **tables**, les politiques RLS (0002) décident des
