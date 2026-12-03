@@ -166,7 +166,11 @@ on conflict (id) do update
   set public = excluded.public,
       file_size_limit = excluded.file_size_limit;
 
-alter table storage.objects enable row level security;
+-- Pas de `alter table storage.objects enable row level security` :
+-- RLS est déjà activé sur storage.objects dans Supabase, et la table appartient
+-- à supabase_storage_admin — le rôle du SQL Editor n'a pas le droit de l'ALTER
+-- (ERREUR 42501 "must be owner of table objects"). Les CREATE POLICY ci-dessous
+-- suffisent et sont pris en charge.
 
 -- media : lecture publique (images/CV servis sur le site public)
 drop policy if exists media_public_read on storage.objects;
